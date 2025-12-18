@@ -1,0 +1,54 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    font-family: 'Manrope', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: #0f172a;
+    background-color: #f8fafc;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at 20% 20%, rgba(37, 99, 235, 0.06), transparent 24%),
+      radial-gradient(circle at 80% 10%, rgba(12, 195, 164, 0.05), transparent 22%),
+      #f8fafc;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-white rounded-xl shadow-soft border border-border;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center rounded-lg px-3 py-2 text-sm font-semibold transition-all duration-150;
+  }
+
+  .btn-primary {
+    @apply bg-primary text-white hover:bg-primary-600 shadow-sm;
+  }
+
+  .btn-secondary {
+    @apply bg-white text-ink border border-border hover:border-primary-200 hover:text-primary;
+  }
+
+  .btn-ghost {
+    @apply text-muted hover:text-ink hover:bg-surface;
+  }
+
+  .input {
+    @apply w-full rounded-lg border border-border px-3 py-2 text-sm text-ink placeholder-muted/70 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20;
+  }
+}
