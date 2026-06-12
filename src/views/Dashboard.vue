@@ -69,7 +69,7 @@
       <DataTable
         :columns="transactionColumns"
         :rows="accountStore.recentTransactions"
-        :loading="invoiceStore.loading"
+        :loading="accountStore.loading"
         empty-message="No transactions recorded for this period."
       >
         <template #cell-date="{ row }">

@@ -15,11 +15,23 @@ export const useAccountsStore = defineStore('accounts', () => {
   const accounts = ref<Account[]>([])
   const transactions = ref<LedgerTransaction[]>([])
   const performance = ref(monthlyPerformanceSeed)
+  const loading = ref(false)
 
   const load = () => {
+    loading.value = true
     accounts.value = accountSeed.map((account) => ({ ...account }))
     transactions.value = [...transactionSeed]
+    loading.value = false
   }
+
+  const filterTransactions = (opts: { type?: 'Inflow' | 'Outflow' | 'All'; start?: string; end?: string }) =>
+    transactions.value.filter((txn) => {
+      const matchesType = opts.type && opts.type !== 'All' ? txn.type === opts.type : true
+      const asDate = new Date(txn.date).getTime()
+      const afterStart = opts.start ? asDate >= new Date(opts.start).getTime() : true
+      const beforeEnd = opts.end ? asDate <= new Date(opts.end).getTime() : true
+      return matchesType && afterStart && beforeEnd
+    })
 
   const assets = computed(() => accounts.value.filter((account) => account.type === 'Asset'))
   const liabilities = computed(() => accounts.value.filter((account) => account.type === 'Liability'))
@@ -100,7 +112,9 @@ export const useAccountsStore = defineStore('accounts', () => {
     accounts,
     transactions,
     performance,
+    loading,
     load,
+    filterTransactions,
     assets,
     liabilities,
     equity,

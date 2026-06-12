@@ -14,7 +14,7 @@ export const invoiceSeed = [
       { id: '1', description: 'Retail consulting', quantity: 12, rate: 240, tax: 0.07 },
       { id: '2', description: 'Implementation workshop', quantity: 3, rate: 600, tax: 0.07 },
     ],
-    amount: 18240,
+    amount: 5007.60,
   },
   {
     id: 'INV-1046',
@@ -27,7 +27,7 @@ export const invoiceSeed = [
       { id: '1', description: 'Inventory audit', quantity: 8, rate: 320, tax: 0.06 },
       { id: '2', description: 'Reporting setup', quantity: 2, rate: 520, tax: 0.06 },
     ],
-    amount: 11968,
+    amount: 3816.00,
   },
   {
     id: 'INV-1047',
@@ -52,7 +52,7 @@ export const invoiceSeed = [
       { id: '1', description: 'Training & onboarding', quantity: 4, rate: 450, tax: 0.07 },
       { id: '2', description: 'Extended support', quantity: 2, rate: 300, tax: 0.07 },
     ],
-    amount: 3321,
+    amount: 2568.00,
   },
   {
     id: 'INV-1049',
@@ -64,7 +64,7 @@ export const invoiceSeed = [
     lineItems: [
       { id: '1', description: 'Energy usage analysis', quantity: 10, rate: 260, tax: 0.07 },
     ],
-    amount: 27820,
+    amount: 2782.00,
   },
   {
     id: 'INV-1050',
@@ -77,7 +77,7 @@ export const invoiceSeed = [
       { id: '1', description: 'ERP integration', quantity: 6, rate: 520, tax: 0.06 },
       { id: '2', description: 'Support hours', quantity: 10, rate: 160, tax: 0.06 },
     ],
-    amount: 62832,
+    amount: 5003.20,
   },
   {
     id: 'INV-1051',
@@ -90,7 +90,7 @@ export const invoiceSeed = [
       { id: '1', description: 'Bookkeeping monthly', quantity: 1, rate: 2400, tax: 0.05 },
       { id: '2', description: 'Payroll setup', quantity: 1, rate: 950, tax: 0.05 },
     ],
-    amount: 3491,
+    amount: 3517.50,
   },
   {
     id: 'INV-1052',
@@ -103,7 +103,7 @@ export const invoiceSeed = [
       { id: '1', description: 'FP&A modeling', quantity: 5, rate: 360, tax: 0.07 },
       { id: '2', description: 'Reporting automation', quantity: 4, rate: 240, tax: 0.07 },
     ],
-    amount: 38280,
+    amount: 2953.20,
   },
 ]
 
@@ -152,12 +152,12 @@ export const monthlyPerformanceSeed = [
 ]
 
 export const customersSeed: Customer[] = [
-  { id: 'CUST-001', name: 'Acme Retail Co.', email: 'ar@acmeretail.com', phone: '415-555-1033', balance: 18240, status: 'active' },
+  { id: 'CUST-001', name: 'Acme Retail Co.', email: 'ar@acmeretail.com', phone: '415-555-1033', balance: 5007.60, status: 'active' },
   { id: 'CUST-002', name: 'Lumen Hardware', email: 'billing@lumenhardware.com', phone: '503-555-2221', balance: 0, status: 'active' },
-  { id: 'CUST-003', name: 'Evergreen Agency', email: 'ops@evergreen.agency', phone: '917-555-3390', balance: 5670, status: 'active' },
-  { id: 'CUST-004', name: 'Sierra Medical', email: 'ap@sierra-med.com', phone: '303-555-1180', balance: 3321, status: 'active' },
-  { id: 'CUST-005', name: 'Brightlight Energy', email: 'finance@brightlight.io', phone: '713-555-8040', balance: 27820, status: 'active' },
-  { id: 'CUST-006', name: 'Northwind Publishing', email: 'payables@northwind.pub', phone: '206-555-7654', balance: 3491, status: 'active' },
+  { id: 'CUST-003', name: 'Evergreen Agency', email: 'ops@evergreen.agency', phone: '917-555-3390', balance: 5670.00, status: 'active' },
+  { id: 'CUST-004', name: 'Sierra Medical', email: 'ap@sierra-med.com', phone: '303-555-1180', balance: 2568.00, status: 'active' },
+  { id: 'CUST-005', name: 'Brightlight Energy', email: 'finance@brightlight.io', phone: '713-555-8040', balance: 2782.00, status: 'active' },
+  { id: 'CUST-006', name: 'Northwind Publishing', email: 'payables@northwind.pub', phone: '206-555-7654', balance: 3517.50, status: 'active' },
 ]
 
 export const vendorsSeed: Vendor[] = [

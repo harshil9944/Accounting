@@ -61,16 +61,16 @@ import { ref } from 'vue'
 import DataTable from '../components/common/DataTable.vue'
 import DatePicker from '../components/common/DatePicker.vue'
 import Dropdown from '../components/common/Dropdown.vue'
-import { useOperationsStore } from '../stores/operations'
+import { useAccountsStore } from '../stores/accounts'
 import { useNotificationsStore } from '../stores/notifications'
 import { formatCurrency, formatDate } from '../utils/format'
 
-const ops = useOperationsStore()
+const accountStore = useAccountsStore()
 const notifications = useNotificationsStore()
 const typeFilter = ref<'All' | 'Inflow' | 'Outflow'>('All')
 const startDate = ref('')
 const endDate = ref('')
-const rows = ref(ops.transactions)
+const rows = ref(accountStore.transactions)
 
 const columns = [
   { key: 'date', label: 'Date' },
@@ -83,7 +83,7 @@ const columns = [
 ]
 
 const applyFilters = () => {
-  rows.value = ops.filterTransactions({
+  rows.value = accountStore.filterTransactions({
     type: typeFilter.value,
     start: startDate.value,
     end: endDate.value,
@@ -94,7 +94,7 @@ const resetFilters = () => {
   typeFilter.value = 'All'
   startDate.value = ''
   endDate.value = ''
-  rows.value = ops.transactions
+  rows.value = accountStore.transactions
 }
 
 const importCsv = () => {

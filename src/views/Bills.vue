@@ -65,7 +65,7 @@
       <div class="space-y-3">
         <Dropdown
           label="Vendor"
-          :options="ops.vendors.map((v) => ({ label: v.name, value: v.name }))"
+          :options="vendorsStore.vendors.map((v) => ({ label: v.name, value: v.name }))"
           v-model="form.vendor"
           placeholder="Select vendor"
         />
@@ -96,10 +96,12 @@ import Dropdown from '../components/common/Dropdown.vue'
 import FormInput from '../components/common/FormInput.vue'
 import StatusBadge from '../components/common/StatusBadge.vue'
 import { useNotificationsStore } from '../stores/notifications'
-import { useOperationsStore } from '../stores/operations'
+import { useBillsStore } from '../stores/bills'
+import { useVendorsStore } from '../stores/vendors'
 import { formatCurrency, formatDate } from '../utils/format'
 
-const ops = useOperationsStore()
+const billsStore = useBillsStore()
+const vendorsStore = useVendorsStore()
 const notifications = useNotificationsStore()
 
 const statusOptions = ['all', 'Draft', 'Open', 'Paid', 'Overdue'] as const
@@ -114,14 +116,14 @@ const form = reactive({
 })
 
 const filteredBills = computed(() =>
-  ops.bills.map((bill) => ({ ...bill, statusLabel: statusLabel(bill.status) })).filter((bill) => {
+  billsStore.bills.map((bill) => ({ ...bill, statusLabel: statusLabel(bill.status) })).filter((bill) => {
     if (statusFilter.value === 'all') return true
     return bill.status === statusFilter.value
   }),
 )
 
 const outstandingTotal = computed(() =>
-  ops.bills
+  billsStore.bills
     .filter((bill) => bill.status === 'Open' || bill.status === 'Overdue')
     .reduce((sum, bill) => sum + bill.amount, 0),
 )
@@ -145,7 +147,7 @@ const isOverdue = (bill: { dueDate: string; status: string }) =>
 const openModal = () => {
   modalOpen.value = true
   Object.assign(form, {
-    vendor: ops.vendors[0]?.name ?? '',
+    vendor: vendorsStore.vendors[0]?.name ?? '',
     date: new Date().toISOString().slice(0, 10),
     dueDate: new Date(Date.now() + 1000 * 60 * 60 * 24 * 14).toISOString().slice(0, 10),
     amount: 0,
@@ -158,7 +160,7 @@ const saveBill = () => {
     notifications.notify('Select a vendor', 'warning')
     return
   }
-  ops.addBill({
+  billsStore.addBill({
     id: `BILL-${Math.floor(Math.random() * 9000 + 1000)}`,
     vendor: form.vendor,
     date: form.date,

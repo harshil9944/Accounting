@@ -54,13 +54,13 @@
 
 <script setup lang="ts">
 import DataTable from '../components/common/DataTable.vue'
-import { useOperationsStore } from '../stores/operations'
+import { useJournalStore } from '../stores/journal'
 import { useNotificationsStore } from '../stores/notifications'
 import { formatCurrency, formatDate } from '../utils/format'
 
-const ops = useOperationsStore()
+const journalStore = useJournalStore()
 const notifications = useNotificationsStore()
-const rows = ops.journalEntries
+const rows = journalStore.journalEntries
 
 const columns = [
   { key: 'id', label: 'Entry #' },
@@ -75,17 +75,21 @@ const importEntries = () => notifications.notify('Import started', 'info')
 
 const newEntry = () => {
   const entryId = `JE-${Math.floor(Math.random() * 9000 + 1000)}`
-  ops.addJournalEntry({
-    id: entryId,
-    date: new Date().toISOString().slice(0, 10),
-    memo: 'Manual adjustment',
-    preparedBy: 'Avery Park',
-    lines: [
-      { account: 'Accounts Receivable', debit: 1200, credit: 0 },
-      { account: 'Subscription Revenue', debit: 0, credit: 1200 },
-    ],
-  })
-  notifications.notify(`Entry ${entryId} created`, 'success')
+  try {
+    journalStore.addJournalEntry({
+      id: entryId,
+      date: new Date().toISOString().slice(0, 10),
+      memo: 'Manual adjustment',
+      preparedBy: 'Avery Park',
+      lines: [
+        { account: 'Accounts Receivable', debit: 1200, credit: 0 },
+        { account: 'Subscription Revenue', debit: 0, credit: 1200 },
+      ],
+    })
+    notifications.notify(`Entry ${entryId} created`, 'success')
+  } catch (e) {
+    notifications.notify((e as Error).message, 'danger')
+  }
 }
 
 const viewEntry = (id: string) => notifications.notify(`Viewing ${id}`)

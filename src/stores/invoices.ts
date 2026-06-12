@@ -64,6 +64,14 @@ export const useInvoiceStore = defineStore('invoices', () => {
 
   const getInvoice = (id: string) => invoices.value.find((invoice) => invoice.id === id)
 
+  const nextId = () => {
+    const max = invoices.value.reduce((m, inv) => {
+      const n = parseInt(inv.id.replace('INV-', ''))
+      return isNaN(n) ? m : Math.max(m, n)
+    }, 1052)
+    return `INV-${max + 1}`
+  }
+
   const saveInvoice = (payload: {
     id?: string
     customer: string
@@ -75,7 +83,7 @@ export const useInvoiceStore = defineStore('invoices', () => {
   }) => {
     const amount = parseFloat(computeLineTotal(payload.lineItems).toFixed(2))
     const invoice: Invoice = {
-      id: payload.id ?? `INV-${Math.floor(1000 + Math.random() * 9000)}`,
+      id: payload.id || nextId(),
       customer: payload.customer,
       date: payload.date,
       dueDate: payload.dueDate,
