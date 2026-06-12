@@ -25,7 +25,7 @@
             :error="errors.customer"
             required
           />
-          <FormInput label="Invoice #" :model-value="form.id" disabled />
+          <FormInput label="Invoice #" :model-value="form.id || 'Auto-assigned'" disabled />
           <DatePicker label="Invoice Date" v-model="form.date" required />
           <DatePicker label="Due Date" v-model="form.dueDate" required />
         </div>
@@ -64,7 +64,14 @@
                     <input v-model.number="item.rate" type="number" min="0" class="input" />
                   </td>
                   <td class="px-3 py-2">
-                    <input v-model.number="item.tax" type="number" min="0" step="0.01" class="input" />
+                    <input
+                      type="number"
+                      min="0"
+                      step="0.1"
+                      class="input"
+                      :value="parseFloat((item.tax * 100).toFixed(4))"
+                      @input="item.tax = +($event.target as HTMLInputElement).value / 100"
+                    />
                   </td>
                   <td class="px-3 py-2 text-right font-semibold text-ink">
                     {{ formatCurrency(lineTotal(item)) }}
@@ -135,7 +142,7 @@ const defaultLineItem = (): InvoiceLineItem => ({
 })
 
 const form = reactive({
-  id: `INV-${Math.floor(1000 + Math.random() * 9000)}`,
+  id: '',
   customer: '',
   date: new Date().toISOString().slice(0, 10),
   dueDate: new Date(Date.now() + 1000 * 60 * 60 * 24 * 30).toISOString().slice(0, 10),

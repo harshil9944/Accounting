@@ -82,18 +82,20 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import DataTable from '../components/common/DataTable.vue'
-import { useOperationsStore } from '../stores/operations'
+import { useReconciliationStore } from '../stores/reconciliation'
+import { useAccountsStore } from '../stores/accounts'
 import { useNotificationsStore } from '../stores/notifications'
 import { formatCurrency, formatDate } from '../utils/format'
 
-const ops = useOperationsStore()
+const reconciliationStore = useReconciliationStore()
+const accountStore = useAccountsStore()
 const notifications = useNotificationsStore()
-const summary = ops.reconciliation
+const summary = reconciliationStore.summary
 
 const diff = computed(() => summary.bankBalance - summary.ledgerBalance)
 
-const deposits = computed(() => ops.transactions.filter((txn) => txn.amount > 0).slice(0, 5))
-const withdrawals = computed(() => ops.transactions.filter((txn) => txn.amount < 0).slice(0, 5))
+const deposits = computed(() => accountStore.transactions.filter((txn) => txn.amount > 0).slice(0, 5))
+const withdrawals = computed(() => accountStore.transactions.filter((txn) => txn.amount < 0).slice(0, 5))
 
 const columns = [
   { key: 'date', label: 'Date' },

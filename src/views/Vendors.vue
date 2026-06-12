@@ -66,11 +66,11 @@ import { computed, reactive, ref } from 'vue'
 import DataTable from '../components/common/DataTable.vue'
 import FormInput from '../components/common/FormInput.vue'
 import Modal from '../components/common/Modal.vue'
-import { useOperationsStore } from '../stores/operations'
+import { useVendorsStore } from '../stores/vendors'
 import { useNotificationsStore } from '../stores/notifications'
 import { formatCurrency } from '../utils/format'
 
-const ops = useOperationsStore()
+const ops = useVendorsStore()
 const notifications = useNotificationsStore()
 const statusFilter = ref<'all' | 'active' | 'inactive'>('all')
 const modalOpen = ref(false)

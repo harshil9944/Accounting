@@ -50,24 +50,23 @@
 import { computed, ref } from 'vue'
 import DataTable from '../components/common/DataTable.vue'
 import Dropdown from '../components/common/Dropdown.vue'
-import { useOperationsStore } from '../stores/operations'
+import { useLedgerStore } from '../stores/ledger'
 import { useNotificationsStore } from '../stores/notifications'
 import { formatCurrency, formatDate } from '../utils/format'
 
-const ops = useOperationsStore()
+const ledgerStore = useLedgerStore()
 const notifications = useNotificationsStore()
 
 const accountOptions = [
   { label: 'All Accounts', value: 'all' },
-  ...Array.from(new Set(ops.ledgerLines.map((l) => l.account))).map((account) => ({ label: account, value: account })),
+  ...Array.from(new Set(ledgerStore.ledgerLines.map((l) => l.account))).map((account) => ({ label: account, value: account })),
 ]
 
 const accountFilter = ref('all')
 
-const rows = computed(() => {
-  const filtered = ops.filterLedgerByAccount(accountFilter.value === 'all' ? undefined : accountFilter.value)
-  return filtered
-})
+const rows = computed(() =>
+  ledgerStore.filterLedgerByAccount(accountFilter.value === 'all' ? undefined : accountFilter.value),
+)
 
 const columns = [
   { key: 'date', label: 'Date' },
