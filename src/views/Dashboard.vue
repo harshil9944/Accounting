@@ -121,8 +121,8 @@ const sumByStatus = (status: string) =>
 const metrics = computed(() => [
   {
     label: 'Total Revenue',
-    value: formatCurrency(accountStore.revenueTotal),
-    subtext: 'Includes paid invoices & inflows',
+    value: formatCurrency(accountStore.totalIncome),
+    subtext: 'YTD accrual basis',
     icon: BanknotesIcon,
   },
   {
@@ -133,8 +133,8 @@ const metrics = computed(() => [
   },
   {
     label: 'Total Expenses',
-    value: formatCurrency(accountStore.expenseTotal),
-    subtext: 'Bank & card outflows',
+    value: formatCurrency(accountStore.totalExpenses),
+    subtext: 'YTD accrual basis',
     icon: ChartBarIcon,
   },
   {

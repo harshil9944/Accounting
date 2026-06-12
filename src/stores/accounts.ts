@@ -3,11 +3,16 @@ import { computed, ref } from 'vue'
 import { accountSeed, monthlyPerformanceSeed, transactionSeed } from '../mocks/data'
 import type { Account, LedgerTransaction } from '../types/account'
 
+const parseLocalDate = (str: string) => {
+  const [y, m, d] = str.split('-').map(Number)
+  return new Date(y, m - 1, d).getTime()
+}
+
 const filterByRange = (items: LedgerTransaction[], start?: string, end?: string) =>
   items.filter((item) => {
-    const value = new Date(item.date).getTime()
-    if (start && value < new Date(start).getTime()) return false
-    if (end && value > new Date(end).getTime()) return false
+    const value = parseLocalDate(item.date)
+    if (start && value < parseLocalDate(start)) return false
+    if (end && value > parseLocalDate(end)) return false
     return true
   })
 
@@ -27,9 +32,9 @@ export const useAccountsStore = defineStore('accounts', () => {
   const filterTransactions = (opts: { type?: 'Inflow' | 'Outflow' | 'All'; start?: string; end?: string }) =>
     transactions.value.filter((txn) => {
       const matchesType = opts.type && opts.type !== 'All' ? txn.type === opts.type : true
-      const asDate = new Date(txn.date).getTime()
-      const afterStart = opts.start ? asDate >= new Date(opts.start).getTime() : true
-      const beforeEnd = opts.end ? asDate <= new Date(opts.end).getTime() : true
+      const asDate = parseLocalDate(txn.date)
+      const afterStart = opts.start ? asDate >= parseLocalDate(opts.start) : true
+      const beforeEnd = opts.end ? asDate <= parseLocalDate(opts.end) : true
       return matchesType && afterStart && beforeEnd
     })
 
@@ -85,10 +90,11 @@ export const useAccountsStore = defineStore('accounts', () => {
   }
 
   const addAccount = (payload: Omit<Account, 'id'>) => {
-    const account: Account = {
-      ...payload,
-      id: `${Math.floor(1000 + Math.random() * 9000)}`,
-    }
+    const maxId = accounts.value.reduce((m, a) => {
+      const n = parseInt(a.id)
+      return isNaN(n) ? m : Math.max(m, n)
+    }, 5030)
+    const account: Account = { ...payload, id: `${maxId + 10}` }
     accounts.value.unshift(account)
     return account
   }
@@ -108,6 +114,15 @@ export const useAccountsStore = defineStore('accounts', () => {
     }
   }
 
+  const postJournalEntry = (lines: Array<{ account: string; debit: number; credit: number }>) => {
+    lines.forEach((line) => {
+      const account = accounts.value.find((a) => a.name === line.account)
+      if (!account) return
+      const isDebitNormal = account.type === 'Asset' || account.type === 'Expense'
+      account.balance += isDebitNormal ? line.debit - line.credit : line.credit - line.debit
+    })
+  }
+
   return {
     accounts,
     transactions,
@@ -120,6 +135,8 @@ export const useAccountsStore = defineStore('accounts', () => {
     equity,
     income,
     expenses,
+    totalIncome,
+    totalExpenses,
     revenueTotal,
     expenseTotal,
     netProfit,
@@ -130,5 +147,6 @@ export const useAccountsStore = defineStore('accounts', () => {
     addAccount,
     updateAccount,
     toggleAccountStatus,
+    postJournalEntry,
   }
 })
